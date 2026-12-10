@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7a8c4">
+<title>Dulce Tentación | Repostería</title>
+
+<style>
+:root {
+  --rosa: #e98bab;
+  --rosa-claro: #fff0f5;
+  --rosa-fuerte: #d85f8a;
+  --texto: #563744;
+  --blanco: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fff9fb;
+  color: var(--texto);
+}
+
+header {
+  background: white;
+  padding: 15px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px #00000010;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  color: var(--rosa-fuerte);
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+.cart-button, .main-button {
+  background: var(--rosa-fuerte);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 19px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 45px 20px;
+  background:
+    linear-gradient(#4b263c77,#4b263c77),
+    url("https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1400")
+    center/cover;
+  color: white;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 8vw, 65px);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+section {
+  padding: 45px 6%;
+}
+
+.section-title {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  color: var(--rosa-fuerte);
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 28px;
+  color: #8d6978;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.filters button {
+  border: 1px solid var(--rosa);
+  color: var(--rosa-fuerte);
+  background: white;
+  border-radius: 25px;
+  padding: 10px 17px;
+  cursor: pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+  background: var(--rosa-fuerte);
+  color: white;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 23px;
+}
+
+.product {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #d78ba51a;
+  transition: .2s;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+}
+
+.product img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 17px;
+}
+
+.product h3 {
+  font-family: Georgia, serif;
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.product p {
+  color: #907582;
+  font-size: 14px;
+  min-height: 35px;
+  margin-bottom: 12px;
+}
+
+.price {
+  color: var(--rosa-fuerte);
+  font-size: 21px;
+  font-weight: bold;
+  margin-bottom: 13px;
+}
+
+.add-button {
+  width: 100%;
+  border: none;
+  background: var(--rosa);
+  color: white;
+  padding: 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background: var(--rosa-fuerte);
+}
+
+.about {
+  background: var(--rosa-claro);
+  text-align: center;
+}
+
+.about p {
+  max-width: 650px;
+  margin: 15px auto;
+  line-height: 1.8;
+}
+
+.contact {
+  text-align: center;
+}
+
+.contact p {
+  margin: 12px;
+}
+
+.whatsapp {
+  display: inline-block;
+  background: #25a65a;
+  color: white;
+  text-decoration: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+footer {
+  background: #60394b;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  line-height: 1.8;
+}
+
+/* Carrito */
+
+.cart-panel {
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 30;
+  display: none;
+  justify-content: flex-end;
+}
+
+.cart-panel.open {
+  display: flex;
+}
+
+.cart-content {
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  overflow-y: auto;
+  padding: 22px;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.close {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--texto);
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 0;
+  border-bottom: 1px solid #f2dce5;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.quantity button {
+  border: none;
+  background: var(--rosa-claro);
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.total {
+  font-size: 23px;
+  font-weight: bold;
+  color: var(--rosa-fuerte);
+  margin: 22px 0;
+}
+
+.cart-content input,
+.cart-content textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e8b4c8;
+  border-radius: 9px;
+  margin: 8px 0;
+  font-family: inherit;
+}
+
+.cart-content textarea {
+  min-height: 75px;
+}
+
+.order-button {
+  width: 100%;
+  padding: 15px;
+  background: #25a65a;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.empty {
+  text-align: center;
+  padding: 30px 5px;
+  color: #997b88;
+}
+
+@media(max-width: 500px) {
+  header { padding: 12px 4%; }
+  .logo { font-size: 21px; }
+  .hero { min-height: 340px; }
+  section { padding: 35px 5%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    Dulce Tentación
+    <span>REPOSTERÍA</span>
+  </div>
+
+  <button class="cart-button" onclick="openCart()">
+    🛒 Carrito (<span id="cart-count">0</span>)
+  </button>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Dulce Tentación</h1>
+    <p>Endulzamos tus momentos especiales ♡</p>
+    <a href="#productos" class="main-button"
+       style="display:inline-block;text-decoration:none">
+      Ver nuestros productos
+    </a>
+  </div>
+</div>
+
+<section id="productos">
+  <h2 class="section-title">Nuestros Deliciosos Productos</h2>
+  <p class="subtitle">Preparados con amor para ti ♡</p>
+
+  <div class="filters">
+    <button class="active" onclick="filterProducts('Todos',this)">Todos</button>
+    <button onclick="filterProducts('Tortas',this)">Tortas</button>
+    <button onclick="filterProducts('Cupcakes',this)">Cupcakes</button>
+    <button onclick="filterProducts('Postres',this)">Postres</button>
+    <button onclick="filterProducts('Galletas',this)">Galletas</button>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="about">
+  <h2 class="section-title">Sobre Nosotros</h2>
+  <p>
+    Bienvenidos a Dulce Tentación. Somos amantes de la repostería
+    y creamos deliciosas tortas, postres y dulces para llenar
+    tus celebraciones de sabor, alegría y mucho amor.
+  </p>
+  <p>♡ Cada dulce tiene un toque especial ♡</p>
+</section>
+
+<section class="contact">
+  <h2 class="section-title">Haz tu pedido</h2>
+  <p>¿Tienes un cumpleaños o una ocasión especial?</p>
+  <p>Contáctanos directamente por WhatsApp.</p>
+  <a class="whatsapp"
+     href="https://wa.me/584243228910"
+     target="_blank">
+     💚 Hablar por WhatsApp
+  </a>
+</section>
+
+<footer>
+  <h3>Dulce Tentación ♡</h3>
+  <p>Gracias por preferirnos</p>
+  <p>© 2026 Dulce Tentación. Todos los derechos reservados.</p>
+</footer>
+
+<!-- VENTANA DEL CARRITO -->
+
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-content">
+    <div class="cart-header">
+      <h2>🛒 Mi carrito</h2>
+      <button class="close" onclick="closeCart()">×</button>
+    </div>
+
+    <div id="cart-items"></div>
+
+    <div class="total" id="cart-total">Total: $0.00</div>
+
+    <h3>Datos del pedido</h3>
+    <input id="customer-name" placeholder="Tu nombre" />
+    <input id="customer-address" placeholder="Dirección o lugar de entrega" />
+    <textarea id="customer-notes"
+      placeholder="Detalles adicionales del pedido"></textarea>
+
+    <button class="order-button" onclick="sendOrder()">
+      Enviar pedido por WhatsApp
+    </button>
+  </div>
+</div>
+
+<script>
+
+// PRODUCTOS DE LA TIENDA
+// Puedes cambiar nombres, fotos, descripciones y precios.
+
+const products = [
+  {
+    id: 1,
+    name: "Torta de Chocolate",
+    category: "Tortas",
+    description: "Deliciosa torta con intenso sabor a chocolate.",
+    price: 25,
+    image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600"
+  },
+  {
+    id: 2,
+    name: "Torta de Fresas",
+    category: "Tortas",
+    description: "Suave bizcocho con fresas y crema.",
+    price: 28,
+    image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600"
+  },
+  {
+    id: 3,
+    name: "Cupcakes",
+    category: "Cupcakes",
+    description: "Pequeños dulces decorados con mucho amor.",
+    price: 3,
+    image: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600"
+  },
+  {
+    id: 4,
+    name: "Cheesecake",
+    category: "Postres",
+    description: "Cremoso postre con una base crujiente.",
+    price: 20,
+    image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600"
+  },
+  {
+    id: 5,
+    name: "Galletas Decoradas",
+    category: "Galletas",
+    description: "Galletas dulces y deliciosas.",
+    price: 2,
+    image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600"
+  },
+  {
+    id: 6,
+    name: "Brownies",
+    category: "Postres",
+    description: "Brownies suaves con chocolate.",
+    price: 4,
+    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600"
+  },
+  {
+    id: 7,
+    name: "Torta de Vainilla",
+    category: "Tortas",
+    description: "Esponjosa y deliciosa torta tradicional.",
+    price: 22,
+    image: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600"
+  },
+  {
+    id: 8,
+    name: "Donas",
+    category: "Postres",
+    description: "Donas dulces con diferentes decoraciones.",
+    price: 3,
+    image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600"
+  }
+];
+
+let cart = [];
+
+const money = amount => "$" + amount.toFixed(2);
+
+// MOSTRAR PRODUCTOS
+
+function showProducts(category = "Todos") {
+  const container = document.getElementById("products");
+
+  const filtered = category === "Todos"
+    ? products
+    : products.filter(p => p.category === category);
+
+  container.innerHTML = filtered.map(p => `
+    <div class="product">
+      <img src="${p.image}" alt="${p.name}" loading="lazy">
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <p>${p.description}</p>
+        <div class="price">${money(p.price)}</div>
+        <button class="add-button" onclick="addToCart(${p.id})">
+          Agregar al carrito +
+        </button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function filterProducts(category, button) {
+  document.querySelectorAll(".filters button")
+    .forEach(b => b.classList.remove("active"));
+
+  button.classList.add("active");
+  showProducts(category);
+}
+
+// CARRITO
+
+function addToCart(id) {
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({ id, quantity: 1 });
+  }
+
+  updateCart();
+  alert("¡Producto agregado al carrito!");
+}
+
+function updateCart() {
+  const container = document.getElementById("cart-items");
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  document.getElementById("cart-count").textContent = count;
+
+  if (cart.length === 0) {
+    container.innerHTML = '<div class="empty">Tu carrito está vacío 🍰</div>';
+  } else {
+    container.innerHTML = cart.map(item => {
+      const product = products.find(p => p.id === item.id);
+
+      return `
+        <div class="cart-item">
+          <div>
+            <strong>${product.name}</strong>
+            <div>${money(product.price)} c/u</div>
+            <div class="quantity">
+              <button onclick="changeQuantity(${item.id},-1)">−</button>
+              ${item.quantity}
+              <button onclick="changeQuantity(${item.id},1)">+</button>
+            </div>
+          </div>
+          <strong>${money(product.price * item.quantity)}</strong>
+        </div>
+      `;
+    }).join("");
+  }
+
+  const total = cart.reduce((sum, item) => {
+    const product = products.find(p => p.id === item.id);
+    return sum + product.price * item.quantity;
+  }, 0);
+
+  document.getElementById("cart-total").textContent =
+    "Total: " + money(total);
+}
+
+function changeQuantity(id, amount) {
+  const item = cart.find(p => p.id === id);
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(p => p.id !== id);
+  }
+
+  updateCart();
+}
+
+function openCart() {
+  document.getElementById("cart-panel").classList.add("open");
+}
+
+function closeCart() {
+  document.getElementById("cart-panel").classList.remove("open");
+}
+
+// ENVIAR PEDIDO A WHATSAPP
+
+function sendOrder() {
+  if (cart.length === 0) {
+    alert("Primero agrega productos al carrito.");
+    return;
+  }
+
+  const name = document.getElementById("customer-name").value.trim();
+  const address = document.getElementById("customer-address").value.trim();
+  const notes = document.getElementById("customer-notes").value.trim();
+
+  if (!name) {
+    alert("Por favor escribe tu nombre.");
+    return;
+  }
+
+  if (!address) {
+    alert("Por favor escribe el lugar de entrega.");
+    return;
+  }
+
+  let message = "🍰 *NUEVO PEDIDO - DULCE TENTACIÓN* 🍰\n\n";
+  message += "👤 Cliente: " + name + "\n";
+  message += "📍 Entrega: " + address + "\n\n";
+  message += "*PRODUCTOS:*\n";
+
+  cart.forEach(item => {
+    const product = products.find(p => p.id === item.id);
+    message += "• " + product.name +
+      " x" + item.quantity +
+      " = " + money(product.price * item.quantity) + "\n";
+  });
+
+  const total = cart.reduce((sum, item) => {
+    const product = products.find(p => p.id === item.id);
+    return sum + product.price * item.quantity;
+  }, 0);
+
+  message += "\n💰 *TOTAL: " + money(total) + "*\n";
+
+  if (notes) {
+    message += "\n📝 Detalles: " + notes;
+  }
+
+  message += "\n\n¡Gracias por tu compra! ♡";
+
+  const url = "https://wa.me/584243228910?text=" +
+    encodeURIComponent(message);
+
+  window.open(url, "_blank");
+}
+
+// INICIAR TIENDA
+
+showProducts();
+updateCart();
+
+</script>
+
+</body>
+</html>
